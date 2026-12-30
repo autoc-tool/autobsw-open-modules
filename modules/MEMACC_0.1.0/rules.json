@@ -1,0 +1,8 @@
+[
+  {
+    "id": "MEMACC_BATCH",
+    "pointer": "/MemAccAddressAreaConfiguration/*/MemAccSubAddressAreaConfiguration/*/MemAccSectorBatchRef",
+    "assert": "instances[resolvedRefs[value].instance].moduleType == \"Mem\" and resolvedRefs[value].pointer|split(\"/\")|length == 5",
+    "message": "Expected a reference to a valid memory sector batch"
+  }
+]

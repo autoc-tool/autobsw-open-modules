@@ -1,0 +1,96 @@
+#include "Os_Cfg.h"
+#include <arch/irq.h>
+#include "rtfw_core.h"
+#include "rtfw_application.h"
+#include "rtfw_task.h"
+#include "rtfw_counter.h"
+#include "rtfw_schedtable.h"
+#include "rtfw_isr.h"
+#if !CONFIG_RT_FRAMEWORK_MULTIAPP || !CONFIG_RT_FRAMEWORK_SCHTBL || !CONFIG_RT_FRAMEWORK_COUNTER
+#error Enable the multi-application schedule-table profile
+#endif
+#if CONFIG_RT_FRAMEWORK_NCORES != AUTOBSW_CORES || CONFIG_USEC_PER_TICK != AUTOBSW_TICK_US
+#error Check the core count and clock configuration
+#endif
+
+static const OsObjIndexType one = 1, two = 2;
+{% for c in range(cores) %}
+static os_core_inst_t core_state_{{ c }};
+static os_app_inst_t app_state_{{ c }};
+static const os_core_cfg_t core_{{ c }};
+static const os_app_cfg_t app_{{ c }};
+static os_task_event_t periodic_event_{{ c }};
+_Static_assert(sizeof(OsStackSizeType) == 2 && sizeof(StackType_t) == 4, "stack ABI");
+{% for t in tasks %}
+static os_task_inst_t state_{{ t.name }}_{{ c }};
+static StackType_t stack_{{ t.name }}_{{ c }}[{{ t.stack }}u / sizeof(StackType_t)] __attribute__((aligned(8)));
+static const os_task_cfg_t cfg_{{ t.name }}_{{ c }} = {
+    .context = {
+        .instance = &state_{{ t.name }}_{{ c }}, .instance_name = "{{ t.name }}_{{ c }}", .core = &core_{{ c }},
+        .arch_ctx_cfg = {
+            .stack_addr = (OsStackAddrType)stack_{{ t.name }}_{{ c }},
+            .stack_size = sizeof(stack_{{ t.name }}_{{ c }}),
+            .entry_addr = AutoBsw_{{ t.name }}Task
+        },
+        .app_owner_cfg = &app_{{ c }}, .access_app_mask = (1u << {{ c }}), .initial_ctx_id = OS_TASK_CONTEXT_ID
+    },
+    .base_priority = {{ t.priority }}u,
+    .event_hdl = {% if t.init %}0{% else %}&periodic_event_{{ c }}{% endif %},
+    .task_id = {{ 2*c+t.id }}u, .autostart_mode = {{ t.start }}u,
+    .is_preemptive = TRUE, .activation_limit = 1u
+};
+{% endfor %}
+static os_counter_inst_t counter_state_{{ c }};
+static os_action_queue_t queue_{{ c }}[3];
+static os_counter_cfg_t timer_{{ c }} = {
+    .obj_desc = &counter_state_{{ c }}, .action_queue = queue_{{ c }}, .queue_total_size = 3u,
+    .counter_id = {{ c }}u, .counter_name = "SystemTimer_{{ c }}",
+    .max_allowed_value = 1073741823u, .tick_per_base = 1u, .min_cycle = 1u,
+    .ticks_per_ms = 1u, .timer_type = TIMERTYPE_SOFTWARE,
+    .owner_app_id = {{ c }}u, .access_app_mask = (1u << {{ c }})
+};
+static os_schedtable_inst_t schedule_state_{{ c }};
+static const os_schedtable_set_event_t event_{{ c }} = {
+    .task = {{ 2*c+1 }}u, .mask = AUTOBSW_EVENT
+};
+static const os_schedtable_expiry_point_t point_{{ c }} = {
+    .offset = 0u, .event_list = &event_{{ c }}, .event_list_cnt = 1u
+};
+static const os_schedtable_cfg_t schedule_{{ c }} = {
+    .instance = &schedule_state_{{ c }}, .schedtable_name = "Periodic_{{ c }}", .expire_point_list = &point_{{ c }},
+    .action_config = { .hrtimer = &schedule_state_{{ c }}.hrtimer, .counter = &timer_{{ c }},
+        .action_callback = schedule_table_action_callback },
+    .autostart = { .autostart_mode = FALSE, .type = SCHTBL_AUTOSTART_RELATIVE },
+    .duration = AUTOBSW_PERIOD_TICKS, .expiry_point_cnt = 1u,
+    .access_app_mask = (1u << {{ c }}), .schedtable_id = {{ c }}u, .repeating = SCHTBL_REPEATING,
+    .sync_strategy = NONE, .app_owner_id = {{ c }}u
+};
+static os_isr_inst_t tick_state_{{ c }};
+static const os_isr_cfg_t tick_{{ c }} = {
+    .context = { .instance = &tick_state_{{ c }}, .instance_name = "SysTick", .core = &core_{{ c }},
+        .arch_ctx_cfg = { .entry_addr = AutoBsw_SysTick },
+        .app_owner_cfg = &app_{{ c }}, .access_app_mask = (1u << {{ c }}), .initial_ctx_id = OS_ISR2_CONTEXT_ID },
+    .arch_isr_cfg = { .level = 1, .vector_num = AUTOC_IRQ_SYSTICK, .irq = AUTOC_IRQ_SYSTICK },
+    .type = ISR_CAT2, .isr_id = {{ c }}u, .is_enabled_on_init = TRUE
+};
+static const os_app_cfg_t app_{{ c }} = {
+    .instance = &app_state_{{ c }}, .app_name = "Main_{{ c }}", .app_id = {{ c }}, .core_id = {{ c }}, .is_privileged = TRUE,
+    .task_refs = &os_task_cfg_ref_table[{{ 2*c }}], .task_count = &two,
+    .counter_refs = &os_counter_cfg_ref_table[{{ c }}], .counter_count = &one,
+    .scht_refs = &os_schedtable_cfg_ref_table[{{ c }}], .scht_count = &one,
+    .isr_refs = &os_isr_cfg_ref_table[{{ c }}], .isr_count = &one
+};
+static const os_core_cfg_t core_{{ c }} = {
+    .instance = &core_state_{{ c }}, .core_id = {{ c }}u, .physical_id = {{ c }}u, .kernel_app = &app_{{ c }},
+    .app_refs = &os_app_cfg_ref_table[{{ c }}], .app_count = &one
+};
+{% endfor %}
+{% for ref in refs %}
+const OsObjIndexType os_{{ ref.kind }}_cfg_ref_table_size = {{ (ref.items|length) * cores }}u;
+const os_{{ ref.kind }}_cfg_t *const os_{{ ref.kind }}_cfg_ref_table[] = {
+{% for c in range(cores) %}
+{% for name in ref.items %}    &{{ name }}_{{ c }},
+{% endfor %}
+{% endfor %}
+};
+{% endfor %}

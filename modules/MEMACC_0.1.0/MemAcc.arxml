@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0">
+<AR-PACKAGES>
+  <AR-PACKAGE>
+    <SHORT-NAME>AutoBsw</SHORT-NAME>
+    <ELEMENTS>
+      <ECUC-MODULE-DEF>
+        <SHORT-NAME>MemAcc</SHORT-NAME>
+        <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+        <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+        <CONTAINERS>
+          <ECUC-PARAM-CONF-CONTAINER-DEF>
+            <SHORT-NAME>MemAccAddressAreaConfiguration</SHORT-NAME>
+            <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+            <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+            <SUB-CONTAINERS>
+              <ECUC-PARAM-CONF-CONTAINER-DEF>
+                <SHORT-NAME>MemAccSubAddressAreaConfiguration</SHORT-NAME>
+                <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                <UPPER-MULTIPLICITY-INFINITE>true</UPPER-MULTIPLICITY-INFINITE>
+                <REFERENCES>
+                  <ECUC-REFERENCE-DEF>
+                    <SHORT-NAME>MemAccSectorBatchRef</SHORT-NAME>
+                    <LOWER-MULTIPLICITY>1</LOWER-MULTIPLICITY>
+                    <UPPER-MULTIPLICITY>1</UPPER-MULTIPLICITY>
+                    <DESTINATION-REF DEST="ECUC-PARAM-CONF-CONTAINER-DEF">/AutoBsw/Mem/MemInstance/MemSectorBatch</DESTINATION-REF>
+                  </ECUC-REFERENCE-DEF>
+                </REFERENCES>
+              </ECUC-PARAM-CONF-CONTAINER-DEF>
+            </SUB-CONTAINERS>
+          </ECUC-PARAM-CONF-CONTAINER-DEF>
+        </CONTAINERS>
+      </ECUC-MODULE-DEF>
+    </ELEMENTS>
+  </AR-PACKAGE>
+</AR-PACKAGES>
+</AUTOSAR>

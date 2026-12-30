@@ -1,0 +1,168 @@
+{
+  "&url": "/AutoBsw/Mem_External",
+  "$attr": {
+    "$name": "Mem_External"
+  },
+  "MemInstance": [
+    {
+      "&url": "/AutoBsw/Mem_External/Flash0",
+      "$attr": {
+        "$name": "Flash0"
+      },
+      "MemInstanceId": {
+        "&url": "/AutoBsw/Mem_External/Flash0/MemInstanceId",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 0
+      },
+      "MemSectorBatch": [
+        {
+          "&url": "/AutoBsw/Mem_External/Flash0/Batch0",
+          "$attr": {
+            "$name": "Batch0"
+          },
+          "MemNumberOfSectors": {
+            "&url": "/AutoBsw/Mem_External/Flash0/Batch0/MemNumberOfSectors",
+            "&leafKind": "var",
+            "$attr": {},
+            "value": 64
+          }
+        }
+      ],
+      "BaseAddress": {
+        "&url": "/AutoBsw/Mem_External/Flash0/BaseAddress",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 285212672
+      },
+      "Size": {
+        "&url": "/AutoBsw/Mem_External/Flash0/Size",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 262144
+      },
+      "SectorSize": {
+        "&url": "/AutoBsw/Mem_External/Flash0/SectorSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 4096
+      },
+      "PageSize": {
+        "&url": "/AutoBsw/Mem_External/Flash0/PageSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 256
+      },
+      "EraseValue": {
+        "&url": "/AutoBsw/Mem_External/Flash0/EraseValue",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 255
+      },
+      "WriteTimeUs": {
+        "&url": "/AutoBsw/Mem_External/Flash0/WriteTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 2000
+      },
+      "EraseTimeUs": {
+        "&url": "/AutoBsw/Mem_External/Flash0/EraseTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 16000
+      },
+      "TimeoutUs": {
+        "&url": "/AutoBsw/Mem_External/Flash0/TimeoutUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 50000
+      },
+      "Persistence": {
+        "&url": "/AutoBsw/Mem_External/Flash0/Persistence",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": "Persistent"
+      }
+    },
+    {
+      "&url": "/AutoBsw/Mem_External/Flash1",
+      "$attr": {
+        "$name": "Flash1"
+      },
+      "MemInstanceId": {
+        "&url": "/AutoBsw/Mem_External/Flash1/MemInstanceId",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 1
+      },
+      "MemSectorBatch": [
+        {
+          "&url": "/AutoBsw/Mem_External/Flash1/Batch0",
+          "$attr": {
+            "$name": "Batch0"
+          },
+          "MemNumberOfSectors": {
+            "&url": "/AutoBsw/Mem_External/Flash1/Batch0/MemNumberOfSectors",
+            "&leafKind": "var",
+            "$attr": {},
+            "value": 64
+          }
+        }
+      ],
+      "BaseAddress": {
+        "&url": "/AutoBsw/Mem_External/Flash1/BaseAddress",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 289406976
+      },
+      "Size": {
+        "&url": "/AutoBsw/Mem_External/Flash1/Size",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 262144
+      },
+      "SectorSize": {
+        "&url": "/AutoBsw/Mem_External/Flash1/SectorSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 4096
+      },
+      "PageSize": {
+        "&url": "/AutoBsw/Mem_External/Flash1/PageSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 256
+      },
+      "EraseValue": {
+        "&url": "/AutoBsw/Mem_External/Flash1/EraseValue",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 255
+      },
+      "WriteTimeUs": {
+        "&url": "/AutoBsw/Mem_External/Flash1/WriteTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 2000
+      },
+      "EraseTimeUs": {
+        "&url": "/AutoBsw/Mem_External/Flash1/EraseTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 16000
+      },
+      "TimeoutUs": {
+        "&url": "/AutoBsw/Mem_External/Flash1/TimeoutUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 50000
+      },
+      "Persistence": {
+        "&url": "/AutoBsw/Mem_External/Flash1/Persistence",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": "Persistent"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "coverage": {
+    "os": [
+      "generated/Os_Entry.c",
+      "runtime/os/src/rt_framework/*.c"
+    ]
+  },
+  "mutations": [
+    {
+      "id": "os-elapsed",
+      "source": "runtime/os/src/rt_framework/rtfw_counter.c",
+      "find": "*elapsed_value_ref = os_counter_diff(current_tick, *value, max_allowed_value);",
+      "replace": "*elapsed_value_ref = os_counter_diff(current_tick, *value, max_allowed_value) + 1u;",
+      "expect": "os elapsed ticks",
+      "signature": "Expected 3 Was 4",
+      "occurrences": 1
+    },
+    {
+      "id": "os-event-mask",
+      "source": "runtime/os/src/rt_framework/rtfw_event.c",
+      "find": "*mask = nxevent_getmask(&(task_event->event));",
+      "replace": "*mask = nxevent_getmask(&(task_event->event)) & 0u;",
+      "expect": "BOOT_EVENT_MASK",
+      "probe": "os startup and cores",
+      "occurrences": 2
+    }
+  ]
+}

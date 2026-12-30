@@ -1,0 +1,138 @@
+{
+  "&url": "/AutoBsw/Can",
+  "$attr": {
+    "$name": "Can"
+  },
+  "Controller": [
+    {
+      "&url": "/AutoBsw/Can/Can0",
+      "$attr": {
+        "$name": "Can0"
+      },
+      "Id": {
+        "&url": "/AutoBsw/Can/Can0/Id",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 0
+      },
+      "Hth": {
+        "&url": "/AutoBsw/Can/Can0/Hth",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 0,
+        "&variantSlots": [
+          {
+            "slotKey": "pb:/Variants/Trim=0",
+            "condition": {
+              "kind": "postBuild",
+              "pbTerms": [
+                {
+                  "criterionPath": "/Variants/Trim",
+                  "value": "0"
+                }
+              ]
+            },
+            "value": 0
+          },
+          {
+            "slotKey": "pb:/Variants/Trim=1",
+            "condition": {
+              "kind": "postBuild",
+              "pbTerms": [
+                {
+                  "criterionPath": "/Variants/Trim",
+                  "value": "1"
+                }
+              ]
+            },
+            "value": 1
+          }
+        ]
+      },
+      "Hrh": {
+        "&url": "/AutoBsw/Can/Can0/Hrh",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 1,
+        "&variantSlots": [
+          {
+            "slotKey": "pb:/Variants/Trim=0",
+            "condition": {
+              "kind": "postBuild",
+              "pbTerms": [
+                {
+                  "criterionPath": "/Variants/Trim",
+                  "value": "0"
+                }
+              ]
+            },
+            "value": 1
+          },
+          {
+            "slotKey": "pb:/Variants/Trim=1",
+            "condition": {
+              "kind": "postBuild",
+              "pbTerms": [
+                {
+                  "criterionPath": "/Variants/Trim",
+                  "value": "1"
+                }
+              ]
+            },
+            "value": 0
+          }
+        ]
+      },
+      "Mode": {
+        "&url": "/AutoBsw/Can/Can0/Mode",
+        "$attr": {
+          "$name": "Mode"
+        },
+        "$choice": "Polling",
+        "Polling": {
+          "&url": "/AutoBsw/Can/Can0/Mode/Polling",
+          "$attr": {
+            "$name": "Polling"
+          }
+        }
+      }
+    },
+    {
+      "&url": "/AutoBsw/Can/Can1",
+      "$attr": {
+        "$name": "Can1"
+      },
+      "Id": {
+        "&url": "/AutoBsw/Can/Can1/Id",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 1
+      },
+      "Hth": {
+        "&url": "/AutoBsw/Can/Can1/Hth",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 2
+      },
+      "Hrh": {
+        "&url": "/AutoBsw/Can/Can1/Hrh",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 3
+      },
+      "Mode": {
+        "&url": "/AutoBsw/Can/Can1/Mode",
+        "$attr": {
+          "$name": "Mode"
+        },
+        "$choice": "Interrupt",
+        "Interrupt": {
+          "&url": "/AutoBsw/Can/Can1/Mode/Interrupt",
+          "$attr": {
+            "$name": "Interrupt"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"derived":{"controllers":[
+{% for c in current.Controller|sort(attribute="Id") %}
+  {"id":{{ c.Id }},"irq":{{ c.Id }},"base":"{{ hex32(1073807360 + c.Id * 4096) }}",
+   "polling":{{ 1 if c.Mode["$choice"] == "Polling" else 0 }},"hth":{{ c.Hth }},"hrh":{{ c.Hrh }},
+   "rate":{{ c.CanControllerBaudRate or 500 }},"code":{{ c.CanHwFilterCode or 0 }},"mask":{{ c.CanHwFilterMask or 0 }}}{% if not loop.last %},{% endif %}
+{% endfor %}
+]}}

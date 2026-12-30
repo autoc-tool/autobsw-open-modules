@@ -1,0 +1,88 @@
+{
+  "&url": "/AutoBsw/Mem_Internal",
+  "$attr": {
+    "$name": "Mem_Internal"
+  },
+  "MemInstance": [
+    {
+      "&url": "/AutoBsw/Mem_Internal/Flash0",
+      "$attr": {
+        "$name": "Flash0"
+      },
+      "MemInstanceId": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/MemInstanceId",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 0
+      },
+      "BaseAddress": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/BaseAddress",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 268435456
+      },
+      "Size": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/Size",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 262144
+      },
+      "SectorSize": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/SectorSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 4096
+      },
+      "PageSize": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/PageSize",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 8
+      },
+      "EraseValue": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/EraseValue",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 255
+      },
+      "WriteTimeUs": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/WriteTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 500
+      },
+      "EraseTimeUs": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/EraseTimeUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 12000
+      },
+      "TimeoutUs": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/TimeoutUs",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": 50000
+      },
+      "Persistence": {
+        "&url": "/AutoBsw/Mem_Internal/Flash0/Persistence",
+        "&leafKind": "var",
+        "$attr": {},
+        "value": "Persistent"
+      },
+      "MemSectorBatch": [
+        {
+          "&url": "/AutoBsw/Mem_Internal/Flash0/Batch0",
+          "$attr": {
+            "$name": "Batch0"
+          },
+          "MemNumberOfSectors": {
+            "&url": "/AutoBsw/Mem_Internal/Flash0/Batch0/MemNumberOfSectors",
+            "&leafKind": "var",
+            "$attr": {},
+            "value": 64
+          }
+        }
+      ]
+    }
+  ]
+}

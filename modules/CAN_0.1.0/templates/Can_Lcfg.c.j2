@@ -1,0 +1,10 @@
+#include "Can.h"
+{% if configurationVariant == "linkTime" %}
+const Can_ConfigType Can_LinkConfig = {
+    CAN_CONFIG_MAGIC, CAN_CONFIG_COMPATIBILITY, {
+{% for c in controllers %}
+        { {{ c.rate }}u, {{ c.code }}u, {{ c.mask }}u },
+{% endfor %}
+    }
+};
+{% endif %}

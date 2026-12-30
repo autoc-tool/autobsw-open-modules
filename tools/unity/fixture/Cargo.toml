@@ -1,0 +1,10 @@
+[package]
+name = "unity-fixture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+minijinja = { version = "2", features = ["fuel", "json"] }
+rhai = { version = "1.27", features = ["serde", "no_module", "no_time", "no_closure"] }
+serde_json = "1"

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "BUILD_COMPILER",
+    "pointer": "/Profile/Compiler",
+    "assert": "value in [\"GCC\"]",
+    "message": "Compiler must be GCC"
+  },
+  {
+    "id": "BUILD_TYPE",
+    "pointer": "/Profile/BuildType",
+    "assert": "value in [\"Debug\",\"Release\"]",
+    "message": "BuildType must be Debug or Release"
+  },
+  {
+    "id": "BUILD_OPTIMIZATION",
+    "pointer": "/Profile/Optimization",
+    "assert": "value in [\"O0\",\"O1\",\"O2\",\"Os\"]",
+    "message": "Optimization must be O0, O1, O2 or Os"
+  },
+  {
+    "id": "BUILD_OUTPUT",
+    "pointer": "/Profile/Output",
+    "assert": "value in [\"Elf\",\"Static\"]",
+    "message": "Output must be Elf or Static"
+  },
+  {
+    "id": "BUILD_APPLICATION",
+    "pointer": "/Profile/Application",
+    "assert": "value in [\"Demo\",\"External\",\"None\"]",
+    "message": "Application must be Demo, External or None"
+  },
+  {
+    "id": "BUILD_LINKER_SCRIPT",
+    "pointer": "/Profile/LinkerScript",
+    "assert": "value in [\"Board\",\"External\",\"None\"]",
+    "message": "LinkerScript must be Board, External or None"
+  },
+  {
+    "id": "BUILD_STATIC_INPUTS",
+    "pointer": "/Profile",
+    "assert": "(value.Output == 'Static' and value.Application == 'None' and value.LinkerScript == 'None') or (value.Output == 'Elf' and value.Application != 'None' and value.LinkerScript != 'None')",
+    "message": "Set both Application and LinkerScript to None for a static library. Specify both for an ELF file."
+  }
+]

@@ -1,0 +1,206 @@
+{
+  "effective": {
+    "Build": {
+      "Profile": {
+        "Application": "External",
+        "BuildType": "Debug",
+        "Compiler": "GCC",
+        "LinkerScript": "Board",
+        "Optimization": "O0",
+        "Output": "Elf"
+      }
+    },
+    "Can": {
+      "Controller": [
+        {
+          "CanControllerBaudRate": null,
+          "CanHwFilterCode": null,
+          "CanHwFilterMask": null,
+          "Hrh": 1,
+          "Hth": 0,
+          "Id": 0,
+          "Mode": {
+            "$choice": "Polling",
+            "Polling": {}
+          },
+          "PartitionRef": null
+        },
+        {
+          "CanControllerBaudRate": null,
+          "CanHwFilterCode": null,
+          "CanHwFilterMask": null,
+          "Hrh": 3,
+          "Hth": 2,
+          "Id": 1,
+          "Mode": {
+            "$choice": "Interrupt",
+            "Interrupt": {}
+          },
+          "PartitionRef": null
+        }
+      ]
+    },
+    "Mem": {
+      "MemInstance": [
+        {
+          "BaseAddress": 268435456,
+          "EraseTimeUs": 12000,
+          "EraseValue": 255,
+          "MemInstanceId": 0,
+          "MemSectorBatch": [
+            {
+              "MemNumberOfSectors": 64
+            }
+          ],
+          "PageSize": 8,
+          "Persistence": "Persistent",
+          "SectorSize": 4096,
+          "Size": 262144,
+          "TimeoutUs": 50000,
+          "WriteTimeUs": 500
+        },
+        {
+          "BaseAddress": 285212672,
+          "EraseTimeUs": 16000,
+          "EraseValue": 255,
+          "MemInstanceId": 1,
+          "MemSectorBatch": [
+            {
+              "MemNumberOfSectors": 1
+            },
+            {
+              "MemNumberOfSectors": 511
+            }
+          ],
+          "PageSize": 256,
+          "Persistence": "Persistent",
+          "SectorSize": 4096,
+          "Size": 2097152,
+          "TimeoutUs": 50000,
+          "WriteTimeUs": 2000
+        }
+      ]
+    },
+    "MemAcc": {
+      "MemAccAddressAreaConfiguration": [
+        {
+          "MemAccSubAddressAreaConfiguration": [
+            {
+              "MemAccSectorBatchRef": "/AutoBsw/Mem/Flash0/Batch0"
+            },
+            {
+              "MemAccSectorBatchRef": "/AutoBsw/Mem/Flash1/Batch1"
+            }
+          ]
+        }
+      ]
+    },
+    "Os": {
+      "Counter": {
+        "TickUs": 1000
+      },
+      "Task": {
+        "Callback": "App_Main",
+        "CounterRef": "/AutoBsw/Os/SystemTimer",
+        "EventMask": 1,
+        "PartitionRef": null,
+        "PeriodMs": 10,
+        "Priority": 4,
+        "StackBytes": 8192
+      }
+    }
+  },
+  "instances": {
+    "Build": {
+      "capabilities": [],
+      "configurationVariant": "preCompile",
+      "definitionRoot": "/AutoBsw/Build",
+      "moduleType": "Build",
+      "package": "Build",
+      "root": "/AutoBsw/Build",
+      "version": "0.1.0"
+    },
+    "Can": {
+      "capabilities": [
+        "cmake"
+      ],
+      "configurationVariant": "preCompile",
+      "definitionRoot": "/AutoBsw/Can",
+      "moduleType": "Can",
+      "package": "Can",
+      "root": "/AutoBsw/Can",
+      "version": "0.1.0"
+    },
+    "Mem": {
+      "capabilities": [],
+      "configurationVariant": "preCompile",
+      "definitionRoot": "/AutoBsw/Mem",
+      "moduleType": "Mem",
+      "package": "Mem",
+      "root": "/AutoBsw/Mem",
+      "version": "0.1.0"
+    },
+    "MemAcc": {
+      "capabilities": [],
+      "configurationVariant": "preCompile",
+      "definitionRoot": "/AutoBsw/MemAcc",
+      "moduleType": "MemAcc",
+      "package": "MemAcc",
+      "root": "/AutoBsw/MemAcc",
+      "version": "0.1.0"
+    },
+    "Os": {
+      "capabilities": [
+        "canPostBuild"
+      ],
+      "configurationVariant": "preCompile",
+      "definitionRoot": "/AutoBsw/Os",
+      "moduleType": "Os",
+      "package": "Os",
+      "root": "/AutoBsw/Os",
+      "version": "0.1.0"
+    }
+  },
+  "resolvedRefs": {
+    "/AutoBsw/Mem/Flash0/Batch0": {
+      "instance": "Mem",
+      "pointer": "/MemInstance/0/MemSectorBatch/0"
+    },
+    "/AutoBsw/Mem/Flash1/Batch1": {
+      "instance": "Mem",
+      "pointer": "/MemInstance/1/MemSectorBatch/1"
+    },
+    "/AutoBsw/Os/SystemTimer": {
+      "instance": "Os",
+      "pointer": "/Counter"
+    }
+  },
+  "references": {
+    "/AutoBsw/MemAcc/Area0/Sub0/MemAccSectorBatchRef": {
+      "$attr": {},
+      "&leafKind": "ref",
+      "&url": "/AutoBsw/MemAcc/Area0/Sub0/MemAccSectorBatchRef",
+      "value": "/AutoBsw/Mem/Flash0/Batch0"
+    },
+    "/AutoBsw/MemAcc/Area0/Sub1/MemAccSectorBatchRef": {
+      "$attr": {},
+      "&leafKind": "ref",
+      "&url": "/AutoBsw/MemAcc/Area0/Sub1/MemAccSectorBatchRef",
+      "value": "/AutoBsw/Mem/Flash1/Batch1"
+    },
+    "/AutoBsw/Os/Periodic/CounterRef": {
+      "$attr": {},
+      "&leafKind": "ref",
+      "&url": "/AutoBsw/Os/Periodic/CounterRef",
+      "value": "/AutoBsw/Os/SystemTimer"
+    }
+  },
+  "variant": "Test",
+  "firmwareVariants": [
+    "Test"
+  ],
+  "canCompatibility": {
+    "scm7": 971882112,
+    "mcm7": 3063592485
+  }
+}

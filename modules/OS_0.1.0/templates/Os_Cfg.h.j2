@@ -1,0 +1,18 @@
+#pragma once
+#include <nuttx/config.h>
+#include "Os.h"
+#define AUTOBSW_CORES {{ cores }}u
+#define AUTOBSW_INIT_TASK (2u * GetCoreID())
+#define AUTOBSW_PERIODIC_TASK (AUTOBSW_INIT_TASK + 1u)
+#define AUTOBSW_EVENT {{ task.EventMask }}u
+#define AUTOBSW_PERIOD_TICKS {{ ticks }}u
+#define AUTOBSW_STACK_BYTES {{ stack }}u
+#define AUTOBSW_TICK_US {{ effective.Os.Counter.TickUs }}u
+#define AUTOBSW_SCHEDULE GetCoreID()
+#define AUTOBSW_COUNTER GetCoreID()
+#define AUTOBSW_CALLBACK {{ task.Callback }}
+void AUTOBSW_CALLBACK(void);
+void AutoBsw_InitTask(void *arg);
+void AutoBsw_PeriodicTask(void *arg);
+void AutoBsw_SysTick(void *arg);
+extern volatile StatusType AutoBsw_Status[AUTOBSW_CORES];

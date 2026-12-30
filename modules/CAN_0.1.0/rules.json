@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CAN_COUNT",
+    "pointer": "/Controller",
+    "assert": "value|length == 2",
+    "message": "This driver requires two controllers"
+  },
+  {
+    "id": "CAN_ID",
+    "pointer": "/Controller/*/Id",
+    "unique": true,
+    "message": "Duplicate controller ID"
+  },
+  {
+    "id": "CAN_HANDLE_DUPLICATE",
+    "pointer": "/Controller/*/Hth",
+    "unique": true,
+    "message": "Duplicate Hth handle"
+  },
+  {
+    "id": "CAN_HANDLE_DUPLICATE",
+    "pointer": "/Controller/*/Hrh",
+    "unique": true,
+    "message": "Duplicate Hrh handle"
+  },
+  {
+    "id": "CAN_MODE",
+    "pointer": "/Controller/*/Mode",
+    "assert": "value[\"$choice\"] in [\"Polling\",\"Interrupt\"]",
+    "message": "Controller mode must be Polling or Interrupt"
+  },
+  {
+    "id": "CAN_BAUD",
+    "pointer": "/Controller/*/CanControllerBaudRate",
+    "message": "The virtual board supports bit rates of 125, 250, 500 or 1000 kbit/s",
+    "assert": "value == none or value in [125,250,500,1000]"
+  },
+  {
+    "id": "CAN_PAIR",
+    "pointer": "/Controller/*",
+    "message": "Configure the filter code and mask together",
+    "assert": "(value.CanHwFilterCode == none) == (value.CanHwFilterMask == none)"
+  }
+]

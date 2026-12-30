@@ -1,0 +1,32 @@
+{
+  "name": "MemAcc",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "definition": "MemAcc.arxml",
+  "dependencies": [
+    "Mem"
+  ],
+  "include": [
+    "runtime/memacc/include"
+  ],
+  "rules": "rules.json",
+  "derive": "templates/derive.json.j2",
+  "templates": {
+    "templates/config.h.j2": "generated/{instance}_Cfg.h",
+    "templates/config.c.j2": "generated/{instance}_Cfg.c"
+  },
+  "runtime": {
+    "include/MemAcc.h": "runtime/memacc/include/MemAcc.h",
+    "src/CMakeLists.txt": "runtime/memacc/src/CMakeLists.txt",
+    "src/MemAcc.c": "runtime/memacc/src/MemAcc.c"
+  },
+  "files": {
+    "include/MemAcc.h": "6b665a94decd707e4b84883eb3c8ffb0fdd0814708a5decf562c65d6c4ead8d9",
+    "MemAcc.arxml": "4ce76a6288d2aa8777e12ea83e3fb55d913fbf59bfab7682a28731084608cef9",
+    "src/CMakeLists.txt": "322f2fed837939e01e81078b780b9e00660bd461ececbb240b6f3cfe7767bd05",
+    "src/MemAcc.c": "7c682d14d94e4d76d1699b3a1568785dd9ee3f6009e1f8c0407b7dda6187c0ce",
+    "templates/config.c.j2": "ebf49c1f09f10eb93a5783163d21ab8fa191922b62c9ca64b6bb86f173c1f3a9",
+    "templates/config.h.j2": "bdd7aa414d2031fbb851547238ec2900346a9a7884f4b6557cd008990f932951",
+    "templates/derive.json.j2": "de0b0fa65572e4f8334f7762212d3960a82b7866ec3993a34d0557161b7c35a5"
+  }
+}

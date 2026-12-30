@@ -1,0 +1,14 @@
+{
+  "packages": {
+    "Can": "CAN_0.1.0",
+    "Os": "OS_0.1.0",
+    "Mem": "MEM_0.1.0",
+    "MemAcc": "MEMACC_0.1.0",
+    "Build": "BUILD_0.1.0"
+  },
+  "suites": [
+    "Can",
+    "Os",
+    "Mem"
+  ]
+}

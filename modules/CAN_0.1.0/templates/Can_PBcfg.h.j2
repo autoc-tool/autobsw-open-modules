@@ -1,0 +1,25 @@
+#ifndef CAN_PBCFG_H
+#define CAN_PBCFG_H
+#include "can_generaltypes.h"
+#include "Can_Cfg.h"
+
+typedef struct {
+    uint32 BaudRate;
+    uint32 FilterCode;
+    uint32 FilterMask;
+} Can_ChannelType;
+
+typedef struct Can_ConfigType_Tag {
+    uint32 Magic;
+    uint32 Compatibility;
+    Can_ChannelType Channel[CAN_CONTROLLER_COUNT];
+} Can_ConfigType;
+
+{% if configurationVariant == "linkTime" %}
+extern const Can_ConfigType Can_LinkConfig;
+{% elif configurationVariant == "postBuildSelectable" %}
+{% for set in configurationSets %}
+extern const Can_ConfigType Can_Config_{{ set.name }};
+{% endfor %}
+{% endif %}
+#endif

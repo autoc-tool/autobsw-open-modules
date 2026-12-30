@@ -1,0 +1,26 @@
+{
+  "formatVersion": 2,
+  "modules": {
+    "Mem_Internal": {
+      "package": "Mem",
+      "version": "0.1.0",
+      "config": "config/Mem_Internal.abc",
+      "root": "/AutoBsw/Mem_Internal"
+    },
+    "Mem_External": {
+      "package": "Mem",
+      "version": "0.1.0",
+      "config": "config/Mem_External.abc",
+      "root": "/AutoBsw/Mem_External"
+    },
+    "MemAcc": {
+      "package": "MemAcc",
+      "version": "0.1.0",
+      "config": "config/MemAcc.abc",
+      "root": "/AutoBsw/MemAcc"
+    }
+  },
+  "variants": {
+    "Demo": {}
+  }
+}

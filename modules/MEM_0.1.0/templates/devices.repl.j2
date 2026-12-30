@@ -1,0 +1,9 @@
+{% for dev in current.MemInstance %}
+flash_{{ instance }}_{{ dev.MemInstanceId }}: Memory.VirtualFlash @ sysbus {{ dev.BaseAddress }}
+    capacity: {{ dev.Size }}
+    pageSize: {{ dev.PageSize }}
+    sectorSize: {{ dev.SectorSize }}
+    writeTimeUs: {{ dev.WriteTimeUs }}
+    eraseTimeUs: {{ dev.EraseTimeUs }}
+    mode: "{{ dev.Persistence }}"
+{% endfor %}

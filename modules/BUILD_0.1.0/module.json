@@ -1,0 +1,25 @@
+{
+  "name": "Build",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "platforms": [
+    "scm7",
+    "mcm7"
+  ],
+  "dependencies": [
+    "Os"
+  ],
+  "definition": "Build.arxml",
+  "rules": "rules.json",
+  "templates": {
+    "templates/CMakeLists.txt.j2": "generated/build/CMakeLists.txt",
+    "templates/CMakePresets.json.j2": "generated/build/CMakePresets.json",
+    "templates/toolchain.cmake.j2": "generated/build/toolchain.cmake"
+  },
+  "files": {
+    "Build.arxml": "37779fe9ebcccebeb79799991d89f9e67e1ef56b8b4e19c0b177151f3d1b6ef6",
+    "templates/CMakeLists.txt.j2": "47427570af128acef245ca3d93cd630cd460854a3ad6ccf0b3c901ca0d104f1b",
+    "templates/CMakePresets.json.j2": "0d2878b2d149b0e8731ffbb0d36d0119eb95b433350dcf2f35c3080236997535",
+    "templates/toolchain.cmake.j2": "1892fb941f07a7abdd007d71d10e2b75837d0f3e5a43ff26cccc9d62988d037b"
+  }
+}

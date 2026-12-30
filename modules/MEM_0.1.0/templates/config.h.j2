@@ -1,0 +1,18 @@
+#pragma once
+#include "Mem.h"
+#define {{ instance }}_DEVICE_COUNT {{ current.MemInstance|length }}u
+extern Mem_DeviceType Mem_Devices_{{ instance }}[{{ instance }}_DEVICE_COUNT];
+{% for dev in current.MemInstance %}
+{% set prefix = instance ~ "_DEVICE_" ~ loop.index0 %}
+#define {{ prefix }}_ID {{ dev.MemInstanceId }}u
+#define {{ prefix }}_BASE {{ dev.BaseAddress }}u
+#define {{ prefix }}_SIZE {{ dev.Size }}u
+#define {{ prefix }}_PAGE {{ dev.PageSize }}u
+#define {{ prefix }}_SECTOR {{ dev.SectorSize }}u
+{% set ns = namespace(offset=0) %}
+{% for batch in dev.MemSectorBatch %}
+#define {{ prefix }}_BATCH_{{ loop.index0 }}_OFFSET {{ ns.offset }}u
+#define {{ prefix }}_BATCH_{{ loop.index0 }}_SIZE {{ batch.MemNumberOfSectors * dev.SectorSize }}u
+{% set ns.offset = ns.offset + batch.MemNumberOfSectors * dev.SectorSize %}
+{% endfor %}
+{% endfor %}

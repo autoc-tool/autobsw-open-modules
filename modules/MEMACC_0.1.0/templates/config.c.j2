@@ -1,0 +1,8 @@
+#include "{{ instance }}_Cfg.h"
+const MemAcc_RouteType MemAcc_Routes[MEMACC_ROUTE_COUNT] = {
+{% for row in routes %}
+{% set prefix = row.driver ~ "_DEVICE_" ~ row.device ~ "_BATCH_" ~ row.batch %}
+    { {{ row.area }}u, {{ row.subArea }}u, &Mem_Devices_{{ row.driver }}[{{ row.device }}],
+      {{ prefix }}_OFFSET, {{ prefix }}_SIZE },
+{% endfor %}
+};

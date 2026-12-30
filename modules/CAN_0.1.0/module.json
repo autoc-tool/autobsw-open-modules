@@ -1,0 +1,53 @@
+{
+  "name": "Can",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "dependencies": [],
+  "definition": "Can.arxml",
+  "include": [
+    "runtime/can/include"
+  ],
+  "external": [
+    "canif_rx_indication",
+    "canif_tx_confirmation"
+  ],
+  "defines": [],
+  "templates": {
+    "templates/Can_Cfg.h.j2": "generated/Can_Cfg.h",
+    "templates/Can_PBcfg.c.j2": "generated/Can_PBcfg.c",
+    "templates/Can_PBcfg.h.j2": "generated/Can_PBcfg.h",
+    "templates/Can_Lcfg.c.j2": "generated/Can_Lcfg.c",
+    "templates/Can_PBcfg.bin.j2": "generated/Can_PBcfg.bin",
+    "templates/EcuM_Can.c.j2": "generated/EcuM_Can.c",
+    "templates/EcuM_Can.h.j2": "generated/EcuM_Can.h"
+  },
+  "files": {
+    "templates/derive.json.j2": "2c0de309da36d5e3d4a661db5d9ae021d83e0b01318bc7caecd94a43f78e51d4",
+    "Can.arxml": "32dfd2a4aea7f21b755b1c8f6b61ea65470a1f09039764840271307b1c33f1c9",
+    "templates/Can_Cfg.h.j2": "98ea7b479b84054000454ce118f3d321aa068fb71fea4ff54d82ef5029a38711",
+    "src/Can.c": "287c1cbb991b2030d21ba264e2f4e2fffc882472218b7dd7acd520ea3e6fb60f",
+    "include/Can.h": "3f9ad3b3d034a93151b733189f3239799c3ed099483f473b907f78b9346fd707",
+    "include/can_generaltypes.h": "ba177fd3f506b3fa1740ec7268ecb976eacae06bb3af646c786bb2e3e399c704",
+    "src/CMakeLists.txt": "4178c0bba9e73a80c8c7aedaddcfba22a3dc7c3e5da8a3bb5f0ca29a022ac34f",
+    "templates/Can_PBcfg.c.j2": "dbfcfbffe8db73cae90979dadeedf83299a4ab524b153fdbae8d9f01e55fcb26",
+    "templates/Can_PBcfg.h.j2": "e3bfabfc1de3c98bc3fbc0cd0f9df8520907d40a8d6c07696d9320215d51ab62",
+    "templates/Can_Lcfg.c.j2": "c2e87fe98b7b4792a24bc9c4ce2c13fc574aea9e8c02bc66692acb5485628889",
+    "templates/Can_PBcfg.bin.j2": "8f217d9cb57bd2a2c01dc6d9bea33ff821a440c46ada17bcbc0e320f2b0ce6a0",
+    "templates/EcuM_Can.c.j2": "810326660a31e1a765f76290569eb3b85f94250fa112cc874e288d664c580ea8",
+    "templates/EcuM_Can.h.j2": "685f1b5c7f93c4a598387520d740f31f87e4fa0e459f2f56fda93202d5b35b3b"
+  },
+  "rules": "rules.json",
+  "derive": "templates/derive.json.j2",
+  "runtime": {
+    "src/Can.c": "runtime/can/src/Can.c",
+    "include/Can.h": "runtime/can/include/Can.h",
+    "include/can_generaltypes.h": "runtime/can/include/can_generaltypes.h",
+    "src/CMakeLists.txt": "runtime/can/src/CMakeLists.txt"
+  },
+  "scripts": [
+    "validation/routing.rhai"
+  ],
+  "capabilities": [
+    "cmake"
+  ]
+}

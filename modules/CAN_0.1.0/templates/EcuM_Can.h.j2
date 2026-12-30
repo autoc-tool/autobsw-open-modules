@@ -1,0 +1,8 @@
+#ifndef ECUM_CAN_H
+#define ECUM_CAN_H
+#include "Can.h"
+#if CAN_CONFIG_MODE >= CAN_PB_SELECTABLE
+typedef struct { const Can_ConfigType *Can; } EcuM_ConfigType;
+const EcuM_ConfigType *EcuM_DeterminePbConfiguration(void);
+#endif
+#endif

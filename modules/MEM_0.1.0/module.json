@@ -1,0 +1,37 @@
+{
+  "name": "Mem",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "definition": "Mem.arxml",
+  "dependencies": [],
+  "include": [
+    "runtime/mem/include"
+  ],
+  "rules": "rules.json",
+  "derive": "templates/derive.json.j2",
+  "templates": {
+    "templates/config.h.j2": "generated/{instance}_Cfg.h",
+    "templates/config.c.j2": "generated/mem/{instance}.c",
+    "templates/devices.repl.j2": "generated/mem/{instance}.repl"
+  },
+  "runtime": {
+    "include/Mem.h": "runtime/mem/include/Mem.h",
+    "src/CMakeLists.txt": "runtime/mem/src/CMakeLists.txt",
+    "src/Mem.c": "runtime/mem/src/Mem.c",
+    "src/VirtualFlash.cs": "runtime/mem/src/VirtualFlash.cs"
+  },
+  "files": {
+    "include/Mem.h": "b156f63a58699c0be65e224bd68b1a80696ec3846f5c8dc872a56c11115fd2ed",
+    "Mem.arxml": "d345384e8bc9028bdccbc7d7cbe7d869a1ddfc116fbf14327089b365803daf4b",
+    "src/CMakeLists.txt": "3679d774dc14e9800951dd2affb366042f8e5e4c2635741e4912d2f1eed3126e",
+    "src/Mem.c": "2af777cb416ab586165925a4e5abe7a2f07d68ebf7b99751335caec694478f2b",
+    "src/VirtualFlash.cs": "50364c196103abbfeeae8c65546209afe98c3209994a541f407699df387231ef",
+    "templates/config.c.j2": "028ae12bdf24c23fb02ba1fde605b979910d36e77569b4d4477f15bffe6e4a6e",
+    "templates/config.h.j2": "147c1ea3c43f0f490f2fbc4e705dd93d9eedc040ae21d59597f87178f57be0c8",
+    "templates/derive.json.j2": "86ca972af550b5128a14e11a4c4ac8ab412fe2174cb8d5427e398d871c3a2185",
+    "templates/devices.repl.j2": "9012304e62b9e86b04f0d0dd9d2cc0cec761ab32cb49b8e7c1c0e08a3a523442"
+  },
+  "scripts": [
+    "validation/geometry.rhai"
+  ]
+}

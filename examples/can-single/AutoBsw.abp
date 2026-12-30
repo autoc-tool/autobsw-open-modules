@@ -1,0 +1,22 @@
+{
+  "formatVersion": 2,
+  "platform": "scm7",
+  "modules": {
+    "Os": {
+      "version": "0.1.0",
+      "config": "config/Os.abc",
+      "root": "/AutoBsw/Os"
+    },
+    "Can": {
+      "version": "0.1.0",
+      "config": "config/Can.abc",
+      "root": "/AutoBsw/Can",
+      "configurationVariant": "postBuildLoadable"
+    },
+    "Build": {
+      "version": "0.1.0",
+      "config": "config/Build.abc",
+      "root": "/AutoBsw/Build"
+    }
+  }
+}

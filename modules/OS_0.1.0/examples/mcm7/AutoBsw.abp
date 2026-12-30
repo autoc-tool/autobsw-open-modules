@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "platform": "mcm7",
+  "modules": {
+    "Os": {
+      "version": "0.1.0",
+      "config": "Os.abc",
+      "root": "/AutoBsw/Os"
+    }
+  },
+  "variants": {
+    "Demo": {}
+  }
+}

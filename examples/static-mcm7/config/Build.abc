@@ -1,0 +1,48 @@
+{
+  "&url": "/AutoBsw/Build",
+  "$attr": {
+    "$name": "Build"
+  },
+  "Profile": {
+    "&url": "/AutoBsw/Build/Default",
+    "$attr": {
+      "$name": "Default"
+    },
+    "Compiler": {
+      "&url": "/AutoBsw/Build/Default/Compiler",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "GCC"
+    },
+    "BuildType": {
+      "&url": "/AutoBsw/Build/Default/BuildType",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "Release"
+    },
+    "Optimization": {
+      "&url": "/AutoBsw/Build/Default/Optimization",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "Os"
+    },
+    "Output": {
+      "&url": "/AutoBsw/Build/Default/Output",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "Static"
+    },
+    "Application": {
+      "&url": "/AutoBsw/Build/Default/Application",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "None"
+    },
+    "LinkerScript": {
+      "&url": "/AutoBsw/Build/Default/LinkerScript",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "None"
+    }
+  }
+}

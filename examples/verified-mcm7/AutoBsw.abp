@@ -1,0 +1,36 @@
+{
+  "formatVersion": 2,
+  "platform": "mcm7",
+  "modules": {
+    "Os": {
+      "version": "0.1.0",
+      "config": "config/Os.abc",
+      "root": "/AutoBsw/Os"
+    },
+    "Can": {
+      "version": "0.1.0",
+      "config": "config/Can.abc",
+      "root": "/AutoBsw/Can"
+    },
+    "Build": {
+      "version": "0.1.0",
+      "config": "config/Build.abc",
+      "root": "/AutoBsw/Build"
+    }
+  },
+  "variants": {
+    "A": {
+      "postBuildBindings": {
+        "/Variants/Trim": "0"
+      }
+    },
+    "B": {
+      "postBuildBindings": {
+        "/Variants/Trim": "1"
+      }
+    }
+  },
+  "system": [
+    "system.arxml"
+  ]
+}

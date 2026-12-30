@@ -1,0 +1,5 @@
+file(GLOB configs CONFIGURE_DEPENDS "${GEN}/generated/mem/*.c")
+add_library(bsw_mem OBJECT Mem.c ${configs})
+add_library(Bsw::Mem ALIAS bsw_mem)
+target_include_directories(bsw_environment INTERFACE ../include)
+target_link_libraries(bsw_mem PRIVATE bsw_environment)

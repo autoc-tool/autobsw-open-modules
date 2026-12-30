@@ -14,3 +14,4 @@ auth.dat
 /tool.zip
 *.dpapi
 *.pem
+/tools/unity/fixture/target/

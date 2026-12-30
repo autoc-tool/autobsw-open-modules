@@ -1,0 +1,22 @@
+#pragma once
+#define CAN_PRE_COMPILE 0
+#define CAN_LINK_TIME 1
+#define CAN_PB_SELECTABLE 2
+#define CAN_PB_LOADABLE 3
+#define CAN_CONFIG_MODE {% if configurationVariant == "preCompile" %}CAN_PRE_COMPILE{% elif configurationVariant == "linkTime" %}CAN_LINK_TIME{% elif configurationVariant == "postBuildSelectable" %}CAN_PB_SELECTABLE{% else %}CAN_PB_LOADABLE{% endif %}
+#define CAN_CONFIG_MAGIC 0x43414E01u
+#define CAN_CONFIG_COMPATIBILITY {{ compatibility }}u
+#define CAN_CONTROLLER_COUNT {{ controllers|length }}u
+{% for c in controllers %}
+#define CAN_CTRL{{ c.id }}_BASE {{ c.base }}u
+#define CAN_CTRL{{ c.id }}_ID {{ c.id }}u
+#define CAN_CTRL{{ c.id }}_IRQ {{ c.irq }}u
+#define CAN_CTRL{{ c.id }}_POLLING {{ c.polling }}u
+#define CAN_CTRL{{ c.id }}_HTH {{ c.hth }}u
+#define CAN_CTRL{{ c.id }}_HRH {{ c.hrh }}u
+{% if configurationVariant == "preCompile" %}
+#define CAN_CTRL{{ c.id }}_KBPS {{ c.rate }}u
+#define CAN_CTRL{{ c.id }}_CODE {{ c.code }}u
+#define CAN_CTRL{{ c.id }}_MASK {{ c.mask }}u
+{% endif %}
+{% endfor %}

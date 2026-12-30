@@ -1,0 +1,50 @@
+{
+  "coverage": {
+    "mem": [
+      "runtime/mem/src/Mem.c"
+    ],
+    "memacc": [
+      "runtime/memacc/src/MemAcc.c"
+    ]
+  },
+  "mutations": [
+    {
+      "id": "mem-timeout",
+      "source": "runtime/mem/src/Mem.c",
+      "find": "d->result = MEM_TIMEOUT;",
+      "replace": "d->result = MEM_OK;",
+      "expect": "mem timeout",
+      "signature": "Expected 5 Was 1",
+      "prepare": ["mem illegal reprogramming"],
+      "occurrences": 1
+    },
+    {
+      "id": "mem-source",
+      "source": "runtime/mem/src/Mem.c",
+      "find": "d->source += count;",
+      "replace": "d->source += 0;",
+      "expect": "mem restart readback",
+      "signature": "Element 8 Expected 0x69 Was 0x31",
+      "prepare": ["mem erase program compare", "mem illegal reprogramming"],
+      "occurrences": 1
+    },
+    {
+      "id": "mem-page-width",
+      "source": "runtime/mem/src/Mem.c",
+      "find": "d->source += count;",
+      "replace": "d->source += (uint8_t)count;",
+      "expect": "mem erase program compare",
+      "signature": "Expected 4 Was 1",
+      "occurrences": 1
+    },
+    {
+      "id": "mem-cancel",
+      "source": "runtime/mem/src/Mem.c",
+      "find": "d->result = MEM_CANCELLED;",
+      "replace": "d->result = MEM_OK;",
+      "expect": "mem cancel",
+      "signature": "Expected 6 Was 1",
+      "occurrences": 1
+    }
+  ]
+}

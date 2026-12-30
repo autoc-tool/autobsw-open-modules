@@ -1,0 +1,23 @@
+{% set task = current.Task %}
+{% set stack = task.StackBytes %}
+{
+  "external": [{{ task.Callback|tojson }}],
+  "derived": {
+    "cores": {{ 4 if platform|lower == "mcm7" else 1 }},
+    "task": {{ task|tojson }},
+    "stack": {{ stack }},
+    "ticks": {{ task.PeriodMs * 1000 // current.Counter.TickUs }},
+    "tasks": [
+      {"name":"Init","id":0,"start":1,"init":true,"stack":2048,"priority":255},
+      {"name":"Periodic","id":1,"start":0,"init":false,"stack":{{ stack }},"priority":{{ task.Priority }}}
+    ],
+    "refs": [
+      {"kind":"task","items":["cfg_Init","cfg_Periodic"]},
+      {"kind":"counter","items":["timer"]},
+      {"kind":"schedtable","items":["schedule"]},
+      {"kind":"isr","items":["tick"]},
+      {"kind":"app","items":["app"]},
+      {"kind":"core","items":["core"]}
+    ]
+  }
+}

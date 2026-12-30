@@ -1,0 +1,8 @@
+can0: CAN.TestMailbox @ sysbus 0x40010000
+    -> @NVIC@@0
+
+can1: CAN.TestMailbox @ sysbus 0x40011000
+    -> @NVIC@@1
+
+peer: CAN.TestMailbox @ sysbus 0x40012000
+can_external: CAN.CANExternalControlBus @ sysbus

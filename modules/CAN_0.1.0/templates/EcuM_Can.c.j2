@@ -1,0 +1,63 @@
+/* Minimal startup adapter for the virtual board. Override with the ECU integration. */
+#include "EcuM_Can.h"
+#include <stddef.h>
+#if CAN_CONFIG_MODE >= CAN_PB_SELECTABLE
+#ifndef ECUM_CAN_SELECTION_ADDRESS
+#define ECUM_CAN_SELECTION_ADDRESS 0x40012000u
+#endif
+static uint32 EcuM_CanIndex(void)
+{
+{% if configurationSets|length > 1 %}
+    return *(const volatile uint32 *)ECUM_CAN_SELECTION_ADDRESS;
+{% else %}
+    return 0u;
+{% endif %}
+}
+
+#ifndef ECUM_CAN_BOOT_ADDRESS
+#define ECUM_CAN_BOOT_ADDRESS 0x007FF000u
+#endif
+{% if configurationVariant == "postBuildSelectable" %}
+static const EcuM_ConfigType EcuM_Sets[] = {
+{% for set in configurationSets %}
+    { &Can_Config_{{ set.name }} }, /* index {{ loop.index0 }} */
+{% endfor %}
+};
+
+__attribute__((weak)) const EcuM_ConfigType *EcuM_DeterminePbConfiguration(void)
+{
+    uint32 index = EcuM_CanIndex();
+    if (index >= sizeof(EcuM_Sets) / sizeof(EcuM_Sets[0])) return NULL;
+    return &EcuM_Sets[index];
+}
+{% elif configurationVariant == "postBuildLoadable" %}
+_Static_assert(sizeof(Can_ConfigType) == 32, "CAN configuration image ABI");
+_Static_assert(offsetof(Can_ConfigType, Channel) == 8, "CAN configuration layout");
+#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
+#error "The virtual target requires little-endian configuration images"
+#endif
+
+static Can_ConfigType EcuM_CanImage;
+static const EcuM_ConfigType EcuM_Loaded = { &EcuM_CanImage };
+
+__attribute__((weak)) const EcuM_ConfigType *EcuM_DeterminePbConfiguration(void)
+{
+    const uint32 index = EcuM_CanIndex();
+    if (index >= {{ configurationSets|length }}u) return NULL;
+    const volatile uint8 *p = (const volatile uint8 *)(ECUM_CAN_BOOT_ADDRESS + index * 36u);
+    uint8 *dest = (uint8 *)&EcuM_CanImage;
+    uint32 crc = 0xffffffffu;
+    for (uint32 i = 0; i < sizeof(Can_ConfigType); ++i) {
+        dest[i] = p[i];
+        crc ^= dest[i];
+        for (uint32 j = 0; j < 8; ++j) {
+            crc = (crc & 1u) ? ((crc >> 1u) ^ 0xedb88320u) : (crc >> 1u);
+        }
+    }
+    if (~crc != *(const volatile uint32 *)(p + sizeof(Can_ConfigType))) return NULL;
+    if (EcuM_CanImage.Compatibility != (uint32)(CAN_CONFIG_COMPATIBILITY + index)) return NULL;
+    EcuM_CanImage.Compatibility = CAN_CONFIG_COMPATIBILITY;
+    return &EcuM_Loaded;
+}
+{% endif %}
+#endif

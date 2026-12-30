@@ -1,0 +1,60 @@
+{
+  "&url": "/AutoBsw/Os",
+  "$attr": {
+    "$name": "Os"
+  },
+  "Counter": {
+    "&url": "/AutoBsw/Os/SystemTimer",
+    "$attr": {
+      "$name": "SystemTimer"
+    },
+    "TickUs": {
+      "&url": "/AutoBsw/Os/SystemTimer/TickUs",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": 1000
+    }
+  },
+  "Task": {
+    "&url": "/AutoBsw/Os/Periodic",
+    "$attr": {
+      "$name": "Periodic"
+    },
+    "PeriodMs": {
+      "&url": "/AutoBsw/Os/Periodic/PeriodMs",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": 10
+    },
+    "StackBytes": {
+      "&url": "/AutoBsw/Os/Periodic/StackBytes",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": 2048
+    },
+    "Priority": {
+      "&url": "/AutoBsw/Os/Periodic/Priority",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": 4
+    },
+    "EventMask": {
+      "&url": "/AutoBsw/Os/Periodic/EventMask",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": 1
+    },
+    "Callback": {
+      "&url": "/AutoBsw/Os/Periodic/Callback",
+      "&leafKind": "var",
+      "$attr": {},
+      "value": "App_Main"
+    },
+    "CounterRef": {
+      "&url": "/AutoBsw/Os/Periodic/CounterRef",
+      "&leafKind": "ref",
+      "$attr": {},
+      "value": "/AutoBsw/Os/SystemTimer"
+    }
+  }
+}

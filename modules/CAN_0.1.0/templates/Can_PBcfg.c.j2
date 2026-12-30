@@ -1,0 +1,12 @@
+#include "Can.h"
+{% if configurationVariant == "postBuildSelectable" %}
+{% for set in configurationSets %}
+const Can_ConfigType Can_Config_{{ set.name }} __attribute__((section(".can_pb"))) = {
+    CAN_CONFIG_MAGIC, CAN_CONFIG_COMPATIBILITY, {
+{% for c in set.derived[instance].controllers %}
+        { {{ c.rate }}u, {{ c.code }}u, {{ c.mask }}u },
+{% endfor %}
+    }
+};
+{% endfor %}
+{% endif %}

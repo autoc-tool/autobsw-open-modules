@@ -1,0 +1,19 @@
+#ifndef OS_CODE
+#define OS_CODE
+#define OS_CONST
+#define OS_CALLOUT_CODE
+#endif
+/* Single address space. Use the toolchain's standard sections. */
+#if defined(OS_START_SEC_CODE) || defined(OS_START_SEC_CALLOUT_CODE) || defined(OS_START_SEC_CONST)
+#undef OS_START_SEC_CODE
+#undef OS_START_SEC_CALLOUT_CODE
+#undef OS_START_SEC_CONST
+#define _MEMMAP_SECTION_START
+#elif defined(OS_STOP_SEC_CODE) || defined(OS_STOP_SEC_CALLOUT_CODE) || defined(OS_STOP_SEC_CONST)
+#undef OS_STOP_SEC_CODE
+#undef OS_STOP_SEC_CALLOUT_CODE
+#undef OS_STOP_SEC_CONST
+#define _MEMMAP_SECTION_STOP
+#else
+#error Unknown section
+#endif

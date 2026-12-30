@@ -1,0 +1,10 @@
+#pragma once
+#include "MemAcc.h"
+{% for row in routes %}
+#include "{{ row.driver }}_Cfg.h"
+#define {{ instance }}_ROUTE_{{ loop.index0 }}_DRIVER {{ row.driver }}
+#define {{ instance }}_ROUTE_{{ loop.index0 }}_DEVICE {{ row.driver }}_DEVICE_{{ row.device }}_ID
+#define {{ instance }}_ROUTE_{{ loop.index0 }}_BATCH {{ row.batch }}u
+{% endfor %}
+#define MEMACC_ROUTE_COUNT {{ routes|length }}u
+extern const MemAcc_RouteType MemAcc_Routes[MEMACC_ROUTE_COUNT];

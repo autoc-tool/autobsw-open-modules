@@ -1,0 +1,7 @@
+#include "{{ instance }}_Cfg.h"
+Mem_DeviceType Mem_Devices_{{ instance }}[{{ instance }}_DEVICE_COUNT] = {
+{% for dev in current.MemInstance %}
+    { .id = {{ dev.MemInstanceId }}u, .base = {{ dev.BaseAddress }}u, .size = {{ dev.Size }}u,
+      .page = {{ dev.PageSize }}u, .sector = {{ dev.SectorSize }}u, .timeoutUs = {{ dev.TimeoutUs }}u },
+{% endfor %}
+};

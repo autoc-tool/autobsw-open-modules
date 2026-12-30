@@ -1,0 +1,8 @@
+{
+  "include": [
+    "runtime/mem/src/VirtualFlash.cs"
+  ],
+  "repl": [
+    "generated/mem/*.repl"
+  ]
+}

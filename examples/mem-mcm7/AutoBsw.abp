@@ -1,0 +1,36 @@
+{
+  "formatVersion": 2,
+  "platform": "mcm7",
+  "modules": {
+    "Os": {
+      "version": "0.1.0",
+      "config": "config/Os.abc",
+      "root": "/AutoBsw/Os"
+    },
+    "Build": {
+      "version": "0.1.0",
+      "config": "config/Build.abc",
+      "root": "/AutoBsw/Build"
+    },
+    "Mem_Internal": {
+      "version": "0.1.0",
+      "config": "config/Mem_Internal.abc",
+      "root": "/AutoBsw/Mem_Internal",
+      "package": "Mem"
+    },
+    "Mem_External": {
+      "version": "0.1.0",
+      "config": "config/Mem_External.abc",
+      "root": "/AutoBsw/Mem_External",
+      "package": "Mem"
+    },
+    "MemAcc": {
+      "version": "0.1.0",
+      "config": "config/MemAcc.abc",
+      "root": "/AutoBsw/MemAcc"
+    }
+  },
+  "variants": {
+    "Demo": {}
+  }
+}

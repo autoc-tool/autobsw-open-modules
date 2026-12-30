@@ -1,0 +1,32 @@
+[
+  {
+    "id": "MEM_INSTANCE_DUPLICATE",
+    "pointer": "/MemInstance/*/MemInstanceId",
+    "unique": true,
+    "message": "Device IDs must be unique within each driver"
+  },
+  {
+    "id": "MEM_GEOMETRY",
+    "pointer": "/MemInstance/*",
+    "assert": "power_of_two(value.PageSize) and power_of_two(value.SectorSize) and value.SectorSize % value.PageSize == 0 and value.Size % value.SectorSize == 0",
+    "message": "Page and sector sizes must be powers of two. Each sector must contain whole pages, and the device must contain whole sectors."
+  },
+  {
+    "id": "MEM_WINDOW",
+    "pointer": "/MemInstance/*",
+    "assert": "value.BaseAddress % 4096 == 0 and value.Size % 4096 == 0 and value.BaseAddress + value.Size + 8192 <= 402653184",
+    "message": "Align the data region and its size to 4 KiB and reserve 8 KiB for registers at the end"
+  },
+  {
+    "id": "MEM_TIMEOUT",
+    "pointer": "/MemInstance/*",
+    "assert": "value.TimeoutUs > value.WriteTimeUs and value.TimeoutUs > value.EraseTimeUs",
+    "message": "The timeout must exceed both the page programming time and the sector erase time"
+  },
+  {
+    "id": "MEM_PERSISTENCE",
+    "pointer": "/MemInstance/*",
+    "assert": "value.Persistence in ['Persistent','Snapshot','Volatile','ReadOnly']",
+    "message": "Unknown image persistence mode"
+  }
+]

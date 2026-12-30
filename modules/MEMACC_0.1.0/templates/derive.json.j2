@@ -1,0 +1,13 @@
+{"derived":{"routes":[
+{% for area in current.MemAccAddressAreaConfiguration %}
+{% set a = loop.index0 %}
+{% for sub in area.MemAccSubAddressAreaConfiguration %}
+{% set target = resolvedRefs[sub.MemAccSectorBatchRef] %}
+{% set path = target.pointer|split("/") %}
+{% set device = path[2]|int %}
+{% if a or loop.index0 %},{% endif %}
+  {"area":{{ a }},"subArea":{{ loop.index0 }},"driver":{{ target.instance|tojson }},
+   "device":{{ device }},"batch":{{ path[4]|int }},"id":{{ effective[target.instance].MemInstance[device].MemInstanceId }}}
+{% endfor %}
+{% endfor %}
+]}}

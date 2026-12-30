@@ -1,0 +1,36 @@
+{
+  "coverage": {
+    "can": [
+      "runtime/can/src/Can.c"
+    ]
+  },
+  "mutations": [
+    {
+      "id": "can-busy",
+      "source": "runtime/can/src/Can.c",
+      "find": "return CAN_BUSY;",
+      "replace": "return CAN_OK;",
+      "expect": "can poll busy",
+      "signature": "Expected 2 Was 0",
+      "occurrences": 1
+    },
+    {
+      "id": "can-handle",
+      "source": "runtime/can/src/Can.c",
+      "find": "canif_tx_confirmation(pdu);",
+      "replace": "canif_tx_confirmation(pdu + 1u);",
+      "expect": "can irq tx",
+      "signature": "Expected 1 Was 2",
+      "occurrences": 1
+    },
+    {
+      "id": "can-upper-bytes",
+      "source": "runtime/can/src/Can.c",
+      "find": "can_write(base, REG_TX_DATA1, data1);",
+      "replace": "can_write(base, REG_TX_DATA1, data1 ^ 1u);",
+      "expect": "can poll confirmation and reuse",
+      "signature": "Expected 0x80 Was 0x81",
+      "occurrences": 1
+    }
+  ]
+}

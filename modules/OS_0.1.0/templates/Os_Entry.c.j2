@@ -1,0 +1,80 @@
+#include "Os_Cfg.h"
+#include "rtfw_counter.h"
+{% if effective.Can is defined %}
+#include "Can.h"
+{% if instances.Can.configurationVariant in ["postBuildSelectable","postBuildLoadable"] %}
+#include "EcuM_Can.h"
+{% endif %}
+{% endif %}
+extern void up_systick_isr_handler(void);
+volatile StatusType AutoBsw_Status[AUTOBSW_CORES];
+
+void AutoBsw_InitTask(void *arg)
+{
+    (void)arg;
+{% if effective.Can is defined %}
+    if (GetCoreID() == 0u) {
+{% if instances.Can.configurationVariant in ["postBuildSelectable","postBuildLoadable"] %}
+        const EcuM_ConfigType *boot = EcuM_DeterminePbConfiguration();
+        if (boot == NULL) {
+            AutoBsw_Status[0] = E_OS_STATE;
+            (void)TerminateTask();
+            return;
+        }
+        Can_Init(boot->Can);
+{% else %}
+        Can_Init(0);
+{% endif %}
+        if (Can_SetControllerMode(0u, CAN_T_START) != CAN_OK ||
+            Can_SetControllerMode(1u, CAN_T_START) != CAN_OK) {
+            AutoBsw_Status[0] = E_OS_STATE;
+            (void)TerminateTask();
+            return;
+        }
+    }
+{% endif %}
+    {
+        AutoBsw_Status[GetCoreID()] = ActivateTask(AUTOBSW_PERIODIC_TASK);
+        if (AutoBsw_Status[GetCoreID()] == E_OK)
+            AutoBsw_Status[GetCoreID()] = StartScheduleTableRel(AUTOBSW_SCHEDULE, AUTOBSW_PERIOD_TICKS);
+    }
+    (void)TerminateTask();
+}
+
+void AutoBsw_PeriodicTask(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        EventMaskType mask = 0;
+        StatusType rc = WaitEvent(AUTOBSW_EVENT);
+        if (rc == E_OK) rc = GetEvent(AUTOBSW_PERIODIC_TASK, &mask);
+        if (rc == E_OK && (mask & AUTOBSW_EVENT) != 0) {
+            rc = ClearEvent(AUTOBSW_EVENT);
+            if (rc == E_OK) {
+{% if effective.Can is defined and (derived.Can.controllers[0].polling or derived.Can.controllers[1].polling) %}
+                if (GetCoreID() == 0u) {
+                    Can_MainFunction_Write();
+                    Can_MainFunction_Read();
+                }
+{% endif %}
+                {{ task.Callback }}();
+            }
+        }
+        if (rc != E_OK) {
+            AutoBsw_Status[GetCoreID()] = rc;
+            (void)TerminateTask();
+            return;
+        }
+    }
+}
+
+void AutoBsw_SysTick(void *arg)
+{
+    (void)arg;
+#if (CONFIG_RT_FRAMEWORK_NCORES > 1) && !defined(CONFIG_RT_FRAMEWORK_IPICALL)
+    extern void AutoBsw_PollShutdown(void);
+    AutoBsw_PollShutdown();
+#endif
+    up_systick_isr_handler();
+    (void)os_counter_increment(AUTOBSW_COUNTER);
+}

@@ -1,0 +1,73 @@
+/* Reference application for target verification only. */
+#include "Os_Cfg.h"
+
+volatile uint32_t OsDemo_Count[AUTOBSW_CORES];
+{% if effective.Can is defined %}
+#include "Can.h"
+#include <nuttx/arch.h>
+
+volatile uint32_t Demo_Tx[2], Demo_Rx[2], Demo_Confirm[2];
+volatile uint32_t Demo_TxIrq[2], Demo_RxIrq[2];
+volatile uint32_t Demo_Errors;
+volatile uint32_t Demo_Route[4] = {
+    CAN_CTRL0_HTH, CAN_CTRL1_HTH, CAN_CTRL0_HRH, CAN_CTRL1_HRH
+};
+static const Can_IdType ids[2] = {0x321u, 0x18DAF110u};
+
+
+static uint8 payload(uint32_t sender, uint32_t sequence, uint32_t i)
+{
+    return (uint8)(sender * 127u + sequence * 7u + i);
+}
+
+void canif_tx_confirmation(PduIdType pdu)
+{
+    uint32_t i = pdu == Demo_Route[0] ? 0u : 1u;
+    if (GetCoreID() != 0u || pdu != Demo_Route[i]) {
+        Demo_Errors |= 1u;
+        return;
+    }
+    if (up_interrupt_context()) Demo_TxIrq[i]++;
+    Demo_Confirm[i]++;
+}
+
+void canif_rx_indication(const Can_HwType *mailbox, const PduInfoType *info)
+{
+    uint32_t i = mailbox->ControllerId;
+    if (GetCoreID() != 0u || i >= 2u || mailbox->Hoh != Demo_Route[i + 2u] ||
+        mailbox->CanId != ids[1u - i] || info->SduLength != 8u) {
+        Demo_Errors |= 2u;
+        return;
+    }
+    for (uint32_t b = 0; b < 8u; b++) {
+        if (info->SduDataPtr[b] != payload(1u - i, Demo_Rx[i], b)) {
+            Demo_Errors |= 4u;
+            return;
+        }
+    }
+    if (up_interrupt_context()) Demo_RxIrq[i]++;
+    Demo_Rx[i]++;
+}
+
+static void exchange(void)
+{
+    for (uint32_t i = 0; i < 2u; i++) {
+        uint8 data[8];
+        for (uint32_t b = 0; b < 8u; b++) data[b] = payload(i, Demo_Tx[i], b);
+        Can_PduType frame = { .swPduHandle = Demo_Route[i], .length = 8, .id = ids[i], .sdu = data };
+        if (Can_Write(Demo_Route[i], &frame) != CAN_OK) {
+            Demo_Errors |= 8u;
+        } else {
+            Demo_Tx[i]++;
+        }
+    }
+}
+{% endif %}
+void AUTOBSW_CALLBACK(void)
+{
+    unsigned cpu = GetCoreID();
+{% if effective.Can is defined %}
+    if (cpu == 0u) exchange();
+{% endif %}
+    OsDemo_Count[cpu]++;
+}

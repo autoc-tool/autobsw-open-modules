@@ -1,0 +1,2 @@
+sysbus.flash_Mem_0 Attach "@WORK@/Mem_0.bin"
+sysbus.flash_Mem_1 Attach "@WORK@/Mem_1.bin"

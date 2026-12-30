@@ -1,0 +1,40 @@
+{
+  "&url": "/AutoBsw/MemAcc",
+  "$attr": {
+    "$name": "MemAcc"
+  },
+  "MemAccAddressAreaConfiguration": [
+    {
+      "&url": "/AutoBsw/MemAcc/Area0",
+      "$attr": {
+        "$name": "Area0"
+      },
+      "MemAccSubAddressAreaConfiguration": [
+        {
+          "&url": "/AutoBsw/MemAcc/Area0/Sub0",
+          "$attr": {
+            "$name": "Sub0"
+          },
+          "MemAccSectorBatchRef": {
+            "&url": "/AutoBsw/MemAcc/Area0/Sub0/MemAccSectorBatchRef",
+            "&leafKind": "ref",
+            "$attr": {},
+            "value": "/AutoBsw/Mem_Internal/Flash0/Batch0"
+          }
+        },
+        {
+          "&url": "/AutoBsw/MemAcc/Area0/Sub1",
+          "$attr": {
+            "$name": "Sub1"
+          },
+          "MemAccSectorBatchRef": {
+            "&url": "/AutoBsw/MemAcc/Area0/Sub1/MemAccSectorBatchRef",
+            "&leafKind": "ref",
+            "$attr": {},
+            "value": "/AutoBsw/Mem_External/Flash0/Batch1"
+          }
+        }
+      ]
+    }
+  ]
+}

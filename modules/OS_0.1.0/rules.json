@@ -1,0 +1,32 @@
+[
+  {
+    "id": "OS_TICK_PLATFORM",
+    "pointer": "/Counter/TickUs",
+    "assert": "value == 1000",
+    "message": "This runtime requires a tick of 1000 microseconds"
+  },
+  {
+    "id": "OS_STACK_RANGE",
+    "pointer": "/Task/StackBytes",
+    "assert": "value >= 1024 and value <= 65528 and value % 8 == 0",
+    "message": "This port requires an 8-byte-aligned application stack of 1024 to 65528 bytes. Assess the application's call stack separately."
+  },
+  {
+    "id": "OS_CALLBACK",
+    "pointer": "/Task/Callback",
+    "assert": "value[:4] == \"App_\" and value|length > 4 and value|length <= 63 and c_identifier(value)",
+    "message": "The callback name must be a valid C identifier starting with App_ and contain 5 to 63 characters"
+  },
+  {
+    "id": "OS_PRIORITY",
+    "pointer": "/Task/Priority",
+    "assert": "value >= 1 and value <= 254",
+    "message": "Task priority must be between 1 and 254"
+  },
+  {
+    "id": "OS_EVENT",
+    "pointer": "/Task/EventMask",
+    "assert": "power_of_two(value)",
+    "message": "The event mask must have exactly one bit set"
+  }
+]

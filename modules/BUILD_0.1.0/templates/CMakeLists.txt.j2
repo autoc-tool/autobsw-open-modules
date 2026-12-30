@@ -1,0 +1,90 @@
+cmake_minimum_required(VERSION 3.20)
+set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/toolchain.cmake")
+project(AutoBsw C ASM)
+
+get_filename_component(GEN "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+file(READ "${GEN}/manifest.json" model)
+string(JSON BOARD GET "${model}" platform)
+string(TOLOWER "${BOARD}" BOARD)
+set(CMAKE_BUILD_TYPE "{{ current.Profile.BuildType }}" CACHE STRING "Selected configuration" FORCE)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+add_library(bsw_environment INTERFACE)
+target_include_directories(bsw_environment INTERFACE "${GEN}/generated")
+target_compile_options(bsw_environment INTERFACE -{{ current.Profile.Optimization }} -g
+    -ffunction-sections -fdata-sections -fno-common -Wall -Werror)
+
+{% if current.Profile.Output == 'Elf' %}
+{% if current.Profile.LinkerScript == 'External' %}
+set(BSW_LINKER_SCRIPT "" CACHE FILEPATH "Absolute path to the linker script")
+if(NOT IS_ABSOLUTE "${BSW_LINKER_SCRIPT}" OR NOT EXISTS "${BSW_LINKER_SCRIPT}" OR IS_DIRECTORY "${BSW_LINKER_SCRIPT}")
+  message(FATAL_ERROR "Set -DBSW_LINKER_SCRIPT:FILEPATH to the linker script")
+endif()
+{% else %}
+set(BSW_LINKER_SCRIPT "")
+{% endif %}
+{% if current.Profile.Application == 'External' %}
+set(BSW_APP "" CACHE FILEPATH "Absolute path to the application C file")
+if(NOT IS_ABSOLUTE "${BSW_APP}" OR NOT EXISTS "${BSW_APP}" OR NOT BSW_APP MATCHES "[.]c$" OR IS_DIRECTORY "${BSW_APP}")
+  message(FATAL_ERROR "Set -DBSW_APP:FILEPATH to the application C file")
+endif()
+{% else %}
+set(BSW_APP "${CMAKE_CURRENT_BINARY_DIR}/demo.c")
+{% endif %}
+add_executable(os.elf "${BSW_APP}")
+set(product os.elf)
+target_link_options(os.elf PRIVATE -nostdlib -Wl,--gc-sections,-Map=os.map)
+add_custom_command(TARGET os.elf POST_BUILD
+  COMMAND "${CMAKE_OBJCOPY}" -O binary "$<TARGET_FILE:os.elf>" "${CMAKE_CURRENT_BINARY_DIR}/os.bin"
+  BYPRODUCTS "${CMAKE_CURRENT_BINARY_DIR}/os.bin" VERBATIM)
+{% else %}
+add_library(autobsw STATIC)
+set(product autobsw)
+{% endif %}
+target_link_libraries(${product} PRIVATE bsw_environment)
+
+# Register only entry points in this generation's manifest. An instance can
+# share its package runtime with other instances.
+set(packages{% for id, meta in instances|items %} {{ meta.package }}{% endfor %})
+list(REMOVE_DUPLICATES packages)
+set(registered)
+foreach(package IN LISTS packages)
+  string(TOLOWER "${package}" folder)
+  set(dir "runtime/${folder}/src")
+  string(JSON hash ERROR_VARIABLE missing GET "${model}" sha256 "${dir}/CMakeLists.txt")
+  if(missing)
+    continue()
+  endif()
+  file(SHA256 "${GEN}/${dir}/CMakeLists.txt" actual)
+  if(NOT actual STREQUAL hash)
+    message(FATAL_ERROR "Changed module entry point: ${package}")
+  endif()
+  list(APPEND registered "${folder}")
+  add_subdirectory("${GEN}/${dir}" "modules/${folder}")
+  if(NOT TARGET Bsw::${package})
+    message(FATAL_ERROR "Missing target Bsw::${package}")
+  endif()
+  target_link_libraries(${product} PRIVATE Bsw::${package})
+endforeach()
+
+# Reject a legacy package with C or ASM code instead of silently omitting it.
+string(JSON sources GET "${model}" sources)
+string(JSON count LENGTH "${sources}")
+math(EXPR last "${count} - 1")
+if(last GREATER_EQUAL 0)
+  foreach(i RANGE 0 ${last})
+    string(JSON path GET "${sources}" ${i})
+    if(path MATCHES "^runtime/([^/]+)/")
+      if(CMAKE_MATCH_1 IN_LIST registered)
+        continue()
+      endif()
+      message(FATAL_ERROR "Source without a registered module: ${path}")
+    endif()
+  endforeach()
+endif()
+{% if current.Profile.Output == 'Elf' %}
+{% if current.Profile.Application == 'Demo' %}
+get_target_property(demo bsw_environment BSW_DEMO_TEMPLATE)
+configure_file("${demo}" "${BSW_APP}" COPYONLY)
+{% endif %}
+target_link_libraries(os.elf PRIVATE gcc)
+{% endif %}
