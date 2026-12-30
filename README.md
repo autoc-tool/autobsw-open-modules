@@ -4,7 +4,7 @@
 
 五个官方包均带有 `module.sig`，任意程序都能免登录和许可证使用。所有兼容的新模块和新版本经审核签发后可[独立更新](RELEASING.md)，无需重新编译引擎。修改工程参数不影响资格。混合工程仅检查未签名模块的商业权限。受信任的 AutoC 对所有模块免授权。签名损坏或已签资产被篡改时，所有调用都会拒绝加载。
 
-[下载 Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases/download/ci-cli-v0.1.0/autobsw-0.1.0-windows-x64.zip) · [安装与升级](RELEASING.md) · [工程与模块](MODULES.md) · [配置和生成](CONFIGURATION.md) · [参与贡献](CONTRIBUTING.md)
+[下载 Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) · [安装与升级](RELEASING.md) · [工程与模块](MODULES.md) · [配置和生成](CONFIGURATION.md) · [参与贡献](CONTRIBUTING.md)
 
 [模块测试](tools/unity/README.md) 使用 `python -B tools/unity/run.py` 在 SCM7 和 MCM7 上运行 Can、Os、Mem 三个 Unity 套件。Build 生成测试工程，Mem 套件同时验证 MemAcc 路由。加 `--quality` 采集覆盖率和执行变异测试，打开每块板的 `quality.html` 查看报告。
 

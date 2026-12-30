@@ -37,7 +37,7 @@ python -B tools/unity/run.py --source
 
 `--source` 使用[固定公开测试输入](tools/unity/fixture/input.json)和工作副本中的模块，在 SCM7 和 MCM7 上运行所有套件。Can、Os、Mem 有独立用例，Build 生成测试工程，Mem 套件检查 MemAcc 路由。这个模式仅覆盖固定输入，不能证明任意工程的配置和生成结果正确。若修改了测试配置，请同步检查固定输入和预期结果。
 
-使用已签名的全部模块时，可将 [Windows CLI](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 放在仓库根目录，或用 `AUTOBSW_EXE` 指定可执行文件，再运行以下检查。
+使用已签名的全部模块时，可将 [Windows CLI](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) 放在仓库根目录，或用 `AUTOBSW_EXE` 指定可执行文件，再运行以下检查。
 
 ```sh
 python -B tools/test.py

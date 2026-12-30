@@ -19,7 +19,7 @@ python -B tools/update.py Os latest --repository autoc-tool/autobsw-open-modules
 
 ### 手动安装
 
-1. 下载 [Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases/download/ci-cli-v0.1.0/autobsw-0.1.0-windows-x64.zip) 和所需的模块 ZIP，核对 SHA-256。解压工具，将模块分别解压到工具旁边的 `modules` 目录，保留 `CAN_0.1.0/module.json` 和 `CAN_0.1.0/module.sig` 这样的路径。也可设置 `AUTOBSW_MODULES` 指向共享模块目录。
+1. 下载 [Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) 和所需的模块 ZIP，核对 SHA-256。解压工具，将模块分别解压到工具旁边的 `modules` 目录，保留 `CAN_0.1.0/module.json` 和 `CAN_0.1.0/module.sig` 这样的路径。也可设置 `AUTOBSW_MODULES` 指向共享模块目录。
 2. [基础工程](examples/basic/AutoBsw.abp)和 [SCM7 双变体工程](examples/scm7/AutoBsw.abp)使用 Os、Can。两个 `verified-*` 工程还需 Build。独立 Os 示例只用 Os，[存储多实例工程](examples/multi/AutoBsw.abp)使用 Mem 和 MemAcc。所需版本见对应 `.abp` 文件。使用其他示例前按工程中各实例的 package 或名称和 version 安装模块。
 3. 例如升级 CAN 时，把 CAN_0.1.1 和旧包并排安装，在目标工程中只修改 `modules.Can.version` 和可选的 sha256 锁。工程锁是加载后的包摘要，和 ZIP 摘要用途不同。执行 verify 和 generate，再做目标验证。回退时恢复工程及配置副本。
 4. 依赖只按模块类型声明，如 Build 的 `["Os"]`。引擎检查依赖是否存在、执行顺序和环路。跨模块规则可检查实际能力与配置关系。各模块独立选择版本。
@@ -39,7 +39,16 @@ python -B tools/release.py --tag bsw-CAN-v0.1.0 --out dist/selected
 
 ## 公开 CI
 
-[公开工作流](.github/workflows/ci.yml) 在每次分支推送和 PR 时运行五个模块的测试。Windows 任务从固定的 [ci-cli-v0.1.0](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 下载 `autobsw-0.1.0-windows-x64.zip`，先核对[安装脚本](tools/ci/install-cli.ps1)固定的 SHA-256，再运行工具。无需配置 CLI 下载地址或凭据。
+[公开工作流](.github/workflows/ci.yml) 在分支推送、PR 和正式 CLI 发布时运行五个模块的测试。每次运行从[公开 Release](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) 中选出版本号最高的 `ci-cli-vX.Y.Z`，忽略模块标签、草稿和预发布。同一次运行中的各任务共用这个版本。下载 ZIP 后先检查同名 `.sha256` 文件和包内容，再安装唯一的 `autobsw.exe`。最新版本缺件或校验失败时检查会报错。外部贡献者无需访问私仓或提供凭据。
+
+在本地 PowerShell 可使用相同的[下载工具](tools/ci/cli_release.py)，选择一个新的安装目录。
+
+```powershell
+$tag = python -B tools/ci/cli_release.py resolve
+if ($LASTEXITCODE -ne 0) { throw "CLI lookup failed" }
+$env:AUTOBSW_EXE = python -B tools/ci/cli_release.py install $tag "out/$tag"
+if ($LASTEXITCODE -ne 0) { throw "CLI installation failed" }
+```
 
 - 运行静态检查、测试框架自测和免费集成用例，对示例工程执行真实的 `verify` 和 `generate`。
 - 在 SCM7 和 MCM7 两块虚拟板上运行 [Unity 测试](tools/unity/README.md)。Can、Os、Mem 分别有独立套件。Build 负责生成测试工程，Mem 套件验证 MemAcc 的路由。

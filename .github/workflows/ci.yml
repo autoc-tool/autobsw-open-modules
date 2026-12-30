@@ -3,6 +3,8 @@ on:
   push:
     branches: ['**']
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -19,7 +21,27 @@ env:
   PYTHONUTF8: '1'
 
 jobs:
+  cli:
+    name: Resolve the latest stable public CLI
+    if: github.event_name != 'release' || (startsWith(github.event.release.tag_name, 'ci-cli-v') && !github.event.release.prerelease)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select one CLI version for all jobs
+        id: resolve
+        run: |
+          tag=$(python3 -B tools/ci/cli_release.py resolve)
+          [[ "$tag" =~ ^ci-cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Testing with $tag"
+
   test:
+    needs: cli
     strategy:
       fail-fast: false
       matrix:
@@ -63,10 +85,12 @@ jobs:
           path: ${{ runner.temp }}/selected/*
           if-no-files-found: error
           retention-days: 5
-      - name: Install the checksum-pinned Windows CLI
+      - name: Verify and install the public Windows CLI
         if: runner.os == 'Windows'
         shell: pwsh
-        run: ./tools/ci/install-cli.ps1
+        env:
+          CLI_TAG: ${{ needs.cli.outputs.tag }}
+        run: ./tools/ci/install-cli.ps1 -Tag $env:CLI_TAG
       - name: Run CLI integration tests and all examples on signed changes
         if: runner.os == 'Windows' && fromJSON(steps.modules.outputs.report).signed
         run: python -B tools/test.py
@@ -84,6 +108,7 @@ jobs:
         run: python -B tools/test.py
 
   board:
+    needs: cli
     name: All modules on ${{ matrix.board }}
     strategy:
       fail-fast: false
@@ -117,10 +142,12 @@ jobs:
             }
           }
           "signed=$($state.signed.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
-      - name: Install the checksum-pinned Windows CLI
+      - name: Verify and install the public Windows CLI
         if: steps.modules.outputs.signed == 'true'
         shell: pwsh
-        run: ./tools/ci/install-cli.ps1
+        env:
+          CLI_TAG: ${{ needs.cli.outputs.tag }}
+        run: ./tools/ci/install-cli.ps1 -Tag $env:CLI_TAG
       - name: Install Arm GCC and Renode
         shell: pwsh
         run: ./tools/ci/install-target.ps1

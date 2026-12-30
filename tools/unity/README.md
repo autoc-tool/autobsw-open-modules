@@ -1,6 +1,6 @@
 # AutoBsw 模块测试
 
-从模块仓库根目录执行。请先准备 [Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 和 [modules.json](modules.json) 列出的 Os、Can、Build、Mem、MemAcc 五个模块。仓库已包含测试源码、配置和虚拟板模型。单独安装时需从完整模块 ZIP 获取测试附件，更新工具只安装引擎使用的签名内容和许可证。
+从模块仓库根目录执行。请先准备 [Windows x64 CLI](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) 和 [modules.json](modules.json) 列出的 Os、Can、Build、Mem、MemAcc 五个模块。仓库已包含测试源码、配置和虚拟板模型。单独安装时需从完整模块 ZIP 获取测试附件，更新工具只安装引擎使用的签名内容和许可证。
 
 默认使用根目录下的 `autobsw.exe`（Linux 为 `autobsw`）和 `modules` 目录。独立安装时可分别设置 `AUTOBSW_EXE` 和 `AUTOBSW_MODULES`，后者指向包含各版本模块文件夹的目录。以下示例使用外部工具和仓库中的模块。
 

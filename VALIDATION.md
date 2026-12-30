@@ -1,6 +1,6 @@
 # AutoBsw 0.1.0 联合工程
 
-请安装 [Windows x64 工具](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 和 Os、Can、Build 三个模块。解压到较短的工作路径。在含 autobsw.exe 和 examples 的目录执行以下命令。
+请安装 [Windows x64 工具](https://github.com/autoc-tool/autobsw-open-modules/releases?q=ci-cli-v) 和 Os、Can、Build 三个模块。解压到较短的工作路径。在含 autobsw.exe 和 examples 的目录执行以下命令。
 
 ## 校验配置
 
