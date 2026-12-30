@@ -39,9 +39,9 @@ python -B tools/release.py --tag bsw-CAN-v0.1.0 --out dist/selected
 
 ## 公开 CI
 
-[公开工作流](.github/workflows/ci.yml) 在每次分支推送和 PR 时运行五个模块的测试。Windows 任务从固定的 [ci-cli-v0.1.0](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 下载 `autobsw-0.1.0-windows-x64.zip`，先核对工作流中固定的 SHA-256，再运行工具。无需配置 CLI 下载地址或凭据。
+[公开工作流](.github/workflows/ci.yml) 在每次分支推送和 PR 时运行五个模块的测试。Windows 任务从固定的 [ci-cli-v0.1.0](https://github.com/autoc-tool/autobsw-open-modules/releases/tag/ci-cli-v0.1.0) 下载 `autobsw-0.1.0-windows-x64.zip`，先核对[安装脚本](tools/ci/install-cli.ps1)固定的 SHA-256，再运行工具。无需配置 CLI 下载地址或凭据。
 
 - 运行静态检查、测试框架自测和免费集成用例，对示例工程执行真实的 `verify` 和 `generate`。
 - 在 SCM7 和 MCM7 两块虚拟板上运行 [Unity 测试](tools/unity/README.md)。Can、Os、Mem 分别有独立套件。Build 负责生成测试工程，Mem 套件验证 MemAcc 的路由。
 
-可按[贡献指南](CONTRIBUTING.md)提交未签名的改动。公开测试环境使用公开测试输入验证这些改动。通过 CI 不会授予正式模块的免授权资格。正式发布必须通过签名校验，贡献者无需持有发布私钥。
+可按[贡献指南](CONTRIBUTING.md)提交未签名的改动。此时两块板都用 PR 的源码和固定测试输入构建，CLI 回归单独使用[已签名的公开基准](https://github.com/autoc-tool/autobsw-open-modules/tree/25cb6c43b4d0db6107398b16b31b755a9e60973b)。维护者签名后，CI 对当前版本运行 CLI 集成测试并逐文件比对双板产物。通过 CI 不会授予正式模块的免授权资格。正式发布必须通过签名校验，贡献者无需持有发布私钥。
