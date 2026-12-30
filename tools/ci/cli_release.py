@@ -5,15 +5,17 @@ from http.client import IncompleteRead
 from io import BytesIO
 from itertools import count
 import json
+import os
 from pathlib import Path
 import re
 import stat
 import time
 from urllib.error import HTTPError, URLError
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zipfile
 
 REPOSITORY = "autoc-tool/autobsw-open-modules"
+RELEASES = f"https://api.github.com/repos/{REPOSITORY}/releases"
 TAG = re.compile(r"ci-cli-v((?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2})")
 EXE = "autobsw.exe"
 MAX_ZIP = 64 * 1024 * 1024
@@ -27,11 +29,20 @@ class SecureRedirect(HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def request_for(url):
+    request = Request(url)
+    # Use the disposable read-only job token on the release listing alone.
+    token = os.getenv("CLI_DISCOVERY_TOKEN")
+    if token and url.startswith(RELEASES + "?"):
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    return request
+
+
 def fetch(url, limit):
     opener = build_opener(SecureRedirect())
     for attempt in range(3):
         try:
-            with opener.open(url, timeout=60) as response:
+            with opener.open(request_for(url), timeout=60) as response:
                 data = response.read(limit + 1)
                 if len(data) > limit:
                     raise ValueError(f"Release response too large: {url}")
@@ -55,7 +66,7 @@ def archive_name(tag):
 def resolve():
     latest = None
     for page in count(1):
-        url = f"https://api.github.com/repos/{REPOSITORY}/releases?per_page=100&page={page}"
+        url = f"{RELEASES}?per_page=100&page={page}"
         data, links = fetch(url, 16 * 1024 * 1024)
         releases = json.loads(data)
         if not isinstance(releases, list):

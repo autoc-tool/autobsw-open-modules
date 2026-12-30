@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from hashlib import sha256
 from io import BytesIO, StringIO
 import json
+import os
 from pathlib import Path
 import stat
 import sys
@@ -134,6 +135,15 @@ class CliReleaseTests(unittest.TestCase):
                     cli.install(TAG, self.directory)
         self.assertFalse(self.directory.exists())
         self.assertFalse((self.directory.parent / "autobsw.exe").exists())
+
+    def test_only_public_api_listing_uses_the_job_token(self):
+        with patch.dict(os.environ, {"CLI_DISCOVERY_TOKEN": "test-only"}):
+            request = cli.request_for(cli.RELEASES + "?per_page=100")
+            self.assertEqual(request.get_header("Authorization"), "Bearer test-only")
+            for url in (URL, URL + ".sha256", "https://other.invalid/"):
+                self.assertFalse(cli.request_for(url).has_header("Authorization"))
+            redirect = cli.SecureRedirect().redirect_request(request, None, 302, "", {}, URL)
+            self.assertFalse(redirect.has_header("Authorization"))
 
     def test_insecure_redirect_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "insecure"):
