@@ -1,0 +1,5 @@
+# Preserve the exact bytes verified against module.json on all platforms.
+* -text
+*.rs text eol=lf
+*.yml text eol=lf
+/modules/** -text

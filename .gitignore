@@ -1,0 +1,16 @@
+/target/
+/out/
+/dist/
+/examples/*/out/
+/.local/
+/evidence/
+__pycache__/
+*.pyc
+*.lic
+*.key
+auth.dat
+/autobsw
+/autobsw.exe
+/tool.zip
+*.dpapi
+*.pem
