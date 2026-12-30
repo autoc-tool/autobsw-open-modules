@@ -27,10 +27,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography>=41'
@@ -56,7 +56,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ inputs.tag }}
         run: python -B tools/release.py --tag "$RELEASE_TAG" --out "$RUNNER_TEMP/selected"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.tag != '' && runner.os == 'Linux'
         with:
           name: release-module
@@ -72,7 +72,7 @@ jobs:
         run: python -B tools/test.py
       - name: Fetch the public signed reference for unsigned contributions
         if: runner.os == 'Windows' && !fromJSON(steps.modules.outputs.report).signed
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: autoc-tool/autobsw-open-modules
           ref: 25cb6c43b4d0db6107398b16b31b755a9e60973b
@@ -95,10 +95,10 @@ jobs:
       BOARD: ${{ matrix.board }}
       AUTOBSW_MODULES: ${{ github.workspace }}/modules
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: python -m pip install 'cryptography>=41' 'robotframework==6.1' 'ninja>=1.11' 'cmake==3.26.4'
@@ -130,7 +130,7 @@ jobs:
           $mode = if ('${{ steps.modules.outputs.signed }}' -eq 'true') { '--compare-source' } else { '--source' }
           Write-Host "Testing $env:BOARD $mode"
           python -B tools/unity/run.py --board $env:BOARD $mode --out "$env:RUNNER_TEMP/u"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: unity-${{ matrix.board }}
